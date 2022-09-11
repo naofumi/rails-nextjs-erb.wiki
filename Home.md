@@ -1,4 +1,4 @@
-# Welcome to the rails-nextjs wiki!
+## Welcome to the rails-nextjs wiki!
 
 Use this wiki to learn how to use the Rails - Next.js project to transition your ERB front-end to Next.js.
 
