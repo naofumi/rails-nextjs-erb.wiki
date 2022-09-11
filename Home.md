@@ -5,6 +5,7 @@ Use this wiki to learn how to use the Rails - Next.js project to transition your
 ## Index
 
 1. [Motivation](Motivation)
+1. [Philosophy](Philosophy)
 1. [Architecture](Architecture)
 1. [How it works](How-It-Works)
 1. [Installation (Development)](Installation-(Development))
