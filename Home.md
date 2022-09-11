@@ -6,7 +6,7 @@ Use this wiki to learn how to use the Rails - Next.js project to transition your
 
 1. [Motivation](Motivation)
 1. [Architecture](Architecture)
-1. [How it works](HowItWorks)
+1. [How it works](How-It-Works)
 1. [Installation (Development)](Installation-development)
 1. [Other technologies](OtherTechnologies)
 1. [Form Helpers](FormHelpers)
