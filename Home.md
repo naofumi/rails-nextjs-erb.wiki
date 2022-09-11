@@ -8,6 +8,7 @@ Use this wiki to learn how to use the Rails - Next.js project to transition your
 1. [Architecture](Architecture)
 1. [How it works](How-It-Works)
 1. [Installation (Development)](Installation-(Development))
+1. [Directory structure](Directory-Structure)
 1. [Other technologies](Other-Technologies)
 1. [Form Helpers](Form-Helpers)
 1. [Get Helpers](Get-Helpers)
