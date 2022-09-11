@@ -23,6 +23,18 @@ In general, juggling the two types of APIs and their different requirements will
 
 On the other hand, consolidated, complex information is very unlikely to be sent in response to a non-GET request that does not go through `getServerSideProps()` or `getStaticProps()`. Customising the response from your Rails server to accommodate requirements from the front-end, will lead to increase coupling to the back-end. This will lead to cases where the front-end team needs to wait for the back-end to implement the customisation, cause inefficiencies, and undermine the benefits of separating the front-end from the back-end.
 
+## Do not hesitate to make multiple requests
+
+We are worried that the various rendering modes of React (CSR/SSR/SSG etc.) are being misunderstood in a very important way. The general sense is that these are discrete technologies that are exclusive to each other. This is not true.
+
+SSR rendered pages download fully formed HTML from the server on first load. However, when you click a link on an SSR page and transition to a different page on the same site, they you will render the second page using CSR technology. This is the same for a SSG page. What we think of as SSR/SSG, is actually a hybrid combined with CSR.
+
+With SSR or SSG sites, you can also include embed `useEffect` hook so that after the initial fully formed HTML loads in the browser and is hydrated, you can send the server a request for additional information that you can use to update the page. This is another SSR/SSG CSR hybrid form. The difference compared to a regular CSR render is that with SSR/SSG, you start from a page that is already fully rendered, albeit with some information lacking. On the other hand, a regular CSR render starts with a blank page.
+
+We use this to our advantage in the current project. To provide CSRF protection, we insert the `CsrfToken` component in forms. This generates an `<input type="hidden" />` tag with the value set to the authenticity token. When it is first embedded in a SSR/SSG page downloaded as HTML from the server, the value will be blank. After hydration, the authenticity token will be fetched from the server via a `useEffect` hook, and inserted into the value of the `input` tag.
+
+This technique will require multiple calls to the server, but it does not slow down initial page load. Our recommendation is, if multiple calls makes your code cleaner without slowing down the user experience, then go for it. Embrace the hybrid nature of CSR/SSR/SSG.
+
 ## The number of APIs
 
 When designing an API from scratch, we are more likely to be resource focused. For example, if you are working with a Category resource, you may have `GET /categories` (`index`), `GET /categories/1` (`show`), `POST /categories` (`create`), `PATCH /categories/1` (`update`), and `DELETE /categories/1` (`destroy`). On the other hand, a Rails ERB application will additionally have views for `edit` and `new`.
