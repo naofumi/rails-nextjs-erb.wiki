@@ -1,8 +1,8 @@
-The Next.js server acts as a BFF (Backend For Frontend). The following describes what this means for each type of request. Note that we describe a typical request flow, but you can change this if you wish.
+The Next.js server acts as a BFF (Backend For Frontend). The following describes what this means for each scenario.
 
 ### A GET request for a page served by Next.js
 
-For example, assume that the browser accesses `http://localhost:3000/categories` and in your Next.js project directory, you have a file `/pages/categories/index.js` for this page.
+For example, assume that the browser requests the page at `http://localhost:3000/categories`, and in your Next.js project directory, you have a file `/pages/categories/index.js` to render this page.
 
 In this case, the following will happen.
 
@@ -12,12 +12,12 @@ In this case, the following will happen.
 
 ### A GET request for a page not served by Next.js
 
-For example, assume that the browser accesses `http://localhost:3000/categories` and in your Next.js project directory, you **DO NOT** have the file `/pages/categories/index.js`. Also assume that the Rails server returns ERB generated HTML from the `GET /categories` endpoint.
+For example, assume that the browser requests the page at `http://localhost:3000/categories`, and in your Next.js project directory, you **DO NOT** have the file `/pages/categories/index.js`. Also assume that the Rails server returns ERB generated HTML from the `GET /categories` endpoint.
 
 In this case, the following will happen.
 
 1. The browser request `GET /categories` will be received by the Next.js server on the `next` container. However, since `/pages/categories/index.js` does not exist, Next.js will not process this request.
-1. Instead, due to the `rewrites()` statement in `nextjs/next.config.js` (see below), the Next.js server will delegate the request to the Rails server (`web` container). This is commonly called a reverse proxy.
+1. Instead, due to the `rewrites()` statement in `nextjs/next.config.js` (see below), the Next.js server will delegate the request to the Rails server (`web` container). The Next.js server is acting as a reverse proxy in this case.
 1. Since the Rails server can handle `GET /categories` requests, it will generate an HTML response and send this back to the Next.js server, which it will in turn send this as is to the browser.
 
 **nextjs/next.config.js**

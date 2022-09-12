@@ -8,7 +8,7 @@ The Next.js installation for this demo project is derived from the [`With Docker
 
 #### .gitignore settings
 
-Update your `.gitignore` file in your project root directory so that unnecessary files inside the `nextjs` directory will not be checked-in to your Git repository.
+Update your `.gitignore` file in your project root directory so that unnecessary files inside the `nextjs` directory will not be checked-in to your Git repository. See the `.gitignore` file in the demo project to understand what entries should be added.
 
 #### Add a CSRF Token endpoint
 
@@ -22,7 +22,7 @@ An example is shown below. The `form_authenticity_token` is all that you need to
   end
 ```
 
-Point the CsrfToken component `nextjs/components/csrf_token.js` to send requests to the above endpoint.
+Edit the CsrfToken component `nextjs/components/csrf_token.js` to send requests to the above endpoint.
 
 #### Switch off Hotwire/Turbo if necessary
 
@@ -35,7 +35,7 @@ Turbo.session.drive = false;
 
 #### Add an indicator to show how the current page is rendered
 
-We have found it useful to display whether the current page is rendered by React or by ERB. We typically add a badge to the `app/views/layouts/application.html.erb` layout and to the React layout as well.
+Although this is not a requirement, we have found it useful to display whether the current page is rendered by React or by ERB. We typically add a badge to the `app/views/layouts/application.html.erb` layout and to the React layout as well. Only show this indicator in development mode.
 
 #### docker-compose.yml
 

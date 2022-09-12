@@ -1,6 +1,6 @@
-## Preparing the Rails side
+## Preparations on the Rails side
 
-#### Provide endpoints scoped to `/api`
+### Provide endpoints scoped to `/api`
 
 Since our objective is to simply move an Rails ERB views to React, it makes sense to reuse our controller actions as much as possible. Rails makes this easy with the `respond_to` method, which allows a single controller action to switch output formats depending on what was requested in the `Accepts:` HTTP header. Thus the following controller action will render the view template in `app/views/frameworks/index.html.erb` by default and render a JSON representation of the `@frameworks` collection if the `Accepts: application/json` HTTP header is present. This allows us to reuse our controller actions and greatly reduces the work required on the server side.
 
@@ -35,7 +35,7 @@ To allow Rails to receive the prefixed URLs in the same controller actions, we a
 
 For any routes that you plan to convert to React, add them into the `scope '/api'` block.
 
-#### Send Rails ERB non-GET requests to the `api/` scope
+### Send Rails ERB non-GET requests to the `api/` scope
 
 Whenever we add a React page to the `nextjs/pages/` directory, the Next.js router will recognise that as a route and direct future requests to that file.
 
@@ -53,7 +53,7 @@ The following is an example of adding an `api/` scope to a form request.
 
 Do this for all of your ERB non-GET requests.
 
-#### Serving JSON
+### Serving JSON
 
 You need to update your API endpoints to serve JSON. If you have used Rails scaffolding to create your controllers and views, your app will already serve JSON from jbuilder files in your views. Alternatively, you can simply use `render json: [model]`. This is the approach that we have preferred in this demo. Either approach is fine.
 
@@ -74,3 +74,7 @@ The following is one of the controller actions in this demo, illustrating that t
     end
   end
 ```
+
+## Preparations on the React side
+
+
