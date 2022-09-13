@@ -54,5 +54,5 @@ In development, Rails is configured to [restrict access from external clients](h
 **config/environments/development.rb**
 
 ```ruby
-  config.hosts = []
+  config.hosts << "next"
 ```
