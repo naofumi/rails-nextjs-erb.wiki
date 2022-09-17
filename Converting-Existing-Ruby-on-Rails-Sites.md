@@ -43,7 +43,7 @@ Since the original Rails development environment should already be configured wi
 
 The simplest way to to copy the `next` container section in the demo `docker-compose.yml` file.
 
-Note that the external port for `web` container (running Rails) is moved to `3001`. We use this only when we have already created React pages (available through port `3000`), but we want to directly access the ERB pages, bypassing the Next.js server. Port 3001 is not used anywhere else. In production, we should remove this external port since we would never want to show both the React and ERB pages (it would most likely be detrimental for SEO).
+Note that the external port for `web` container (running Rails) is moved to `3001`. We use this only when we have already created React pages (available through port `3000`), but we want to directly access the ERB pages in development, bypassing the Next.js server. Port 3001 is not used anywhere else. In production, we should remove this external port since we would never want to show both the React and ERB pages (it would most likely be detrimental for SEO).
 
 Also, if you wish to run Next.js in production mode, simply use `command: yarn start` instead of `command: yarn dev` and set environment variables accordingly.
 
@@ -54,5 +54,5 @@ In development, Rails is configured to [restrict access from external clients](h
 **config/environments/development.rb**
 
 ```ruby
-  config.hosts << "next"
+  config.hosts = []
 ```

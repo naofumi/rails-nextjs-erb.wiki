@@ -2,13 +2,11 @@
 
 There are many ways to different ways to handle forms in React.
 
-The React official documentation recommends the usage of [Controller Components](https://reactjs.org/docs/forms.html#controlled-components). On the other hand, the [Next.js documentation on forms](https://nextjs.org/docs/guides/building-forms) mostly discusses non-Javascript techniques. Even the Javascript form section uses uncontrolled components in contrast to React's official recommendation. Furthermore, the most popular form validation library, [React Hook Form](https://react-hook-form.com) also seems to recommend non-controlled components.
+The React official documentation recommends the usage of [Controller Components](https://reactjs.org/docs/forms.html#controlled-components). On the other hand, the [Next.js documentation on forms](https://nextjs.org/docs/guides/building-forms) mostly discusses non-Javascript techniques. Even the Javascript form section uses non-controlled components in contrast to React's official recommendation. Furthermore, the most popular form validation library, [React Hook Form](https://react-hook-form.com) also seems to recommend non-controlled components.
 
-Furthermore, the React projects that I seen contain a lot of code specific for each single form. Typically I see 3 to 4 files specific to a single form, and this is true even for very basic forms with only two `<input type=text>` fields. This is very different from sending forms in Rails ERB. With Rails ERB, you typically only have form related code in a single location on a single view file. Even better, the forms for POST and PATCH/PUT requests are consolidated into a single `form_with` helper function so you end up using only 1 file of code per 2 forms.
+Our primary goal is to replicate basic Rails functionality. Hence we will focus on non-controlled components, which is what Rails uses. We have also provided a set of functions and components that will make working with forms even easier.
 
-This is problematic when converting Rails ERB templates to React. Our primary goal is to replicate basic Rails functionality and therefore the complexity should be similar. It does not make sense to add several times more complexity for the same functionality.
-
-Here I have provided a set of functions that allow you to write React forms with as little extra code as possible. These are sufficient to provide the same functionality as Rails ERB forms.
+Note that the following functions and components are independent of rendering mode. You can use them in CSR, SSR or SSG pages.
 
 ### submitForm()
 
@@ -92,4 +90,30 @@ export default function Application({children, breadcrumbs, actionButton}) {
     </>
   )
 }
+```
+
+### FormTo()
+
+This further abstracts away form management so that you send forms with no custom JavaScript. The following is sufficient to a) client-side validation to ensure a value is entered, b) send a form, c) show the loading indicator, and d) redirect to the created resource, client side. CSRF tokens are automatically sent.
+
+```jsx
+<FormTo action="/answers" method="post">
+  <input name="answer[value]" required />
+</FormTo>
+```
+
+If you need to customise how the response or errors are handled, you can provide `success` and `failure` callbacks as extra props.
+
+### ButtonTo()
+
+There are many cases where you need to send a non-GET request with a simple button interface (without any input forms). The `ButtonTo()` component is inspired by the `button_to` helper in Rails, and allows you to do just this.
+
+The following code creates a `<button>` tag that is wrapped by a `<form>` tag that sends a non-GET request to the specified action. CSRF tokens are automatically sent.
+
+```jsx
+<ButtonTo action={`/exams?exam[material_id]=${material.id}`}
+          method="post"
+          className="btn btn--primary"
+          success={ (response, data) => router.push(`/answers/new?exam_id=${data.id}`) }
+          data-name='js-text-btn'>確認テストを受ける</ButtonTo>
 ```

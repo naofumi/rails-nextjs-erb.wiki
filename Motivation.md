@@ -17,3 +17,5 @@ SEO is hugely significant since for a large number of websites, SEO is essential
 If the URLs were to change, then ensuring that there are no internal broken links may lead to nightmare situations, especially if you are changing many different pages. Keeping the URLs (at least the GET URLs) the same, regardless of whether the pages are built in Rails ERB or React, will greatly reduce complexity.
 
 We also aim to provide generic libraries to make the transition as smooth as possible. In particular, we will provide libraries to simplify sending and receiving information from the API server.
+
+Note that although the primary focus is to enable smooth transitions, this should also help new organise new projects.
